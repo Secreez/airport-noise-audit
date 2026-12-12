@@ -1,6 +1,6 @@
 # Map + Delta L figure for the audit result.
 #
-# Inputs:  output/audit_table.csv (from R/audit.R)
+# Inputs:  data/processed/audit_table.csv (from R/audit.R)
 #          data/raw/airports.csv  (OurAirports, public domain; ident = ICAO)
 # Outputs: figures/map_levels.png  airports coloured by traffic level
 #          figures/dl_levels.png   Delta L per airport, grouped by level
@@ -20,11 +20,12 @@ cols <- c("#0072B2", "#E69F00", "#BBBBBB", "#999999")
 shapes <- c(21, 21, 23, 24)
 names(cols) <- names(shapes) <- lv
 
-# 1. Audit table + coordinates --------------------------------------------------
+# 1. Audit table + coordinates
+# ------------------------------------------------------------------------------
 apt <- read_csv("data/raw/airports.csv", show_col_types = FALSE) |>
   select(icao = ident, iata = iata_code, lat = latitude_deg, lon = longitude_deg)
 
-audit <- read_csv("output/audit_table.csv", show_col_types = FALSE) |>
+audit <- read_csv("data/processed/audit_table.csv", show_col_types = FALSE) |>
   left_join(apt, by = "icao") |>
   mutate(
     level = factor(level, levels = lv),
@@ -40,7 +41,8 @@ pts <- audit |>
   st_as_sf(coords = c("lon", "lat"), crs = 4326) |>
   st_transform(3035) # ETRS89-LAEA Europe
 
-# 2. Base map: countries, cropped to the airports + margin ----------------------
+# 2. Base map: countries, cropped to the airports + margin
+# ------------------------------------------------------------------------------
 bb <- st_bbox(pts)
 pad <- 250000 # m
 box <- st_bbox(
@@ -57,7 +59,8 @@ land <- rnaturalearthdata::countries50 |>
   st_transform(3035) |>
   st_crop(box)
 
-# 3. Map ------------------------------------------------------------------------
+# 3. Map
+# ------------------------------------------------------------------------------
 p_map <- ggplot() +
   geom_sf(data = land, fill = "grey94", colour = "white", linewidth = 0.3) +
   geom_sf(
@@ -96,7 +99,8 @@ p_map <- ggplot() +
 
 ggsave("figures/map_levels.png", p_map, width = 7, height = 4.3, dpi = 300, bg = "white")
 
-# 4. Delta L by level -----------------------------------------------------------
+# 4. Delta L by level
+# ------------------------------------------------------------------------------
 p_dl <- ggplot(audit, aes(x = delta_L, y = level)) +
   geom_vline(xintercept = 0, colour = "grey60", linewidth = 0.4) +
   geom_vline(xintercept = -3, colour = "grey60", linewidth = 0.4, linetype = "dashed") +

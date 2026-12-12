@@ -14,8 +14,15 @@ _manuscript/
 
 # Data (not redistributed, see DATA_SOURCES.md)
 data/raw/
-data/processed/
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Diagnostic, raw EUROCONTROL comparison
+data/processed/release_diffs.csv
+
+# Rendered proposal (commit after grading, if you like)
+proposal.pdf
+*.tex
+*.log

@@ -50,9 +50,9 @@ cat("\nLargest relative differences (%):\n")
 print(diffs |> filter(status == "different") |> arrange(desc(abs(diff_pct))), n = 10)
 
 # does it touch the 67 audited airports?
-eea_icao <- read_csv("output/audit_table.csv", show_col_types = FALSE)$icao
+eea_icao <- read_csv("data/processed/audit_table.csv", show_col_types = FALSE)$icao
 cat("\nAudited airports affected:", sum(diffs$icao %in% eea_icao), "airport-years\n")
 print(filter(diffs, icao %in% eea_icao), n = Inf)
 
-dir.create("output", showWarnings = FALSE)
-write_csv(diffs, "output/release_diffs.csv")
+dir.create("data/processed", showWarnings = FALSE)
+write_csv(diffs, "data/processed/release_diffs.csv")
