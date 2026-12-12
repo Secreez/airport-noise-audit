@@ -1,0 +1,17 @@
+---
+title: "Which Traffic Year Is Behind the Map?"
+subtitle: "An audit of airport noise maps in the 2022 END reporting round | Project proposal | Spatial Analysis and Modelling WS2026/27"
+author: "Student: Maximilian Elixhauser (12101655)"
+date: today
+date-format: "DD.MM.YYYY"
+abstract: |
+bibliography: refs.bib
+csl: apa.csl
+format:
+  PrettyPDF-pdf:
+    keep-tex: false
+fig-pos: "H"
+echo: false
+message: false
+warning: false
+---
