@@ -1,0 +1,68 @@
+icao,airport,country,mov_reported,N2019,N2021,covid_drop,closest_year,closest_dev,level,delta_L
+EDDM,Munich Airport,Germany,153097,414222,150437,0.637,2021,0.018,COVID,-4.3
+LIRF,Fiumicino – Leonardo da Vinci International Airport,Italy,113972,309783,113991,0.632,2021,0,COVID,-4.3
+EIDW,Dublin Airport,Ireland,92119,238044,91015,0.618,2021,0.012,COVID,-4.1
+ESSA,Stockholm Arlanda Airport,Sweden,91104,233007,91016,0.609,2021,0.001,COVID,-4.1
+ESGG,Goteborg-Landvetter Airport,Sweden,27323,69265,27233,0.607,2021,0.003,COVID,-4
+EKCH,Copenhagen  Airport,Denmark,109898,263434,109870,0.583,2021,0,COVID,-3.8
+EPWA,Warsaw Chopin Airport,Poland,95909,194160,94666,0.512,2021,0.013,COVID,-3.1
+LSZH,Zurich Airport,Switzerland,132604,269223,125694,0.533,2021,0.055,COVID,-3.1
+ENGM,Oslo Airport,Norway,125428,251872,123783,0.509,2021,0.013,COVID,-3
+LIMC,Milan Malpensa Airport,Italy,118341,233978,118460,0.494,2021,0.001,COVID,-3
+EBBR,Brussels Airport,Belgium,118733,229281,114144,0.502,2021,0.04,COVID,-2.9
+LPPT,Aeroporto General Humberto Delgado,Portugal,118083,220938,115380,0.478,2021,0.023,COVID,-2.7
+LPPR,Francisco Sa Carneiro Airport,Portugal,54432,98816,53942,0.454,2021,0.009,COVID,-2.6
+LSGG,Geneva Cointrin Airport,Switzerland,99248,179115,91512,0.489,2021,0.085,COVID,-2.6
+LIRN,Naples International Airport,Italy,47865,84387,46280,0.452,2021,0.034,COVID,-2.5
+LROP,Bucharest Henri Coanda International Airport,Romania,72190,122831,71712,0.416,2021,0.007,COVID,-2.3
+LCLK,Larnaca International Airport,Cyprus,38043,60657,38018,0.373,2021,0.001,COVID,-2
+LICC,Catania Fontanarossa Airport,Italy,50061,75399,50975,0.324,2021,0.018,COVID,-1.8
+ENVA,Trondheim Airport,Norway,36869,53912,39255,0.272,2021,0.061,COVID,-1.7
+ENZV,Stavanger Airport,Norway,48914,66079,44480,0.327,2021,0.1,COVID,-1.3
+ENBR,Bergen Airport,Norway,68542,88377,70612,0.201,2021,0.029,COVID,-1.1
+LIML,Milano Linate Airport,Italy,67368,84458,66642,0.211,2021,0.011,COVID,-1
+EDDB,Berlin Schonefeld Airport,Germany,108886,90231,103914,-0.152,2021,0.048,COVID,0.8
+EVRA,Riga Airport,Latvia,54818,86646,38285,0.558,2022,0.004,normal,-2
+LHBP,Budapest Ferihegy International Airport,Hungary,102744,122132,54543,0.553,2023,0.043,normal,-0.8
+ELLX,Luxembourg Airport,Luxembourg,72548,76300,47684,0.375,2023,0.007,normal,-0.2
+EFHK,Helsinki Vantaa Airport,Finland,190194,194634,72296,0.629,2019,0.023,normal,-0.1
+EPKK,Krakow Airport,Poland,61207,63337,32925,0.48,2019,0.034,normal,-0.1
+EDDF,Frankfurt  am Main Airport,Germany,515546,513866,261966,0.49,2019,0.003,normal,0
+EDDL,Dusseldorf Internatinal Airport,Germany,225967,225541,82021,0.636,2019,0.002,normal,0
+EHAM,Schiphol Airport,Netherlands,512500,509185,279874,0.45,2019,0.007,normal,0
+LEAL,Alicante-Elche Airport,Spain,101408,101210,51272,0.493,2019,0.002,normal,0
+LEBL,Barcelona El Prat Airport,Spain,344558,344508,163694,0.525,2019,0,normal,0
+LEMD,Madrid Barajas Airport,Spain,426376,426185,217547,0.49,2019,0,normal,0
+LEPA,Palma de Mallorca Airport,Spain,217218,217096,140536,0.353,2019,0.001,normal,0
+LFBO,Toulouse Blagnac Airport,France,95672,95665,47745,0.501,2019,0,normal,0
+LFLL,Lyon-Saint Exupery Airport,France,116670,116451,54765,0.53,2019,0.002,normal,0
+LFPG,Paris Charles de Gaulle Airport,France,504648,504887,256094,0.493,2019,0,normal,-0
+LFPO,Paris Orly Airport,France,221327,221602,120598,0.456,2019,0.001,normal,-0
+LIME,Milan Bergamo Airport,Italy,95377,95147,51870,0.455,2019,0.002,normal,0
+LIPE,Bologna Guglielmo Marconi Airport,Italy,77126,77090,42214,0.452,2019,0,normal,0
+LIPZ,Venice Marco Polo Airport,Italy,95232,95266,39156,0.589,2019,0,normal,-0
+LKPR,Prague Vaclav Havel Airport,Czech Republic,151216,150434,56540,0.624,2019,0.005,normal,0
+GCLP,Gran Canaria Airport,Spain,126452,124152,81541,0.343,2023,0.013,normal,0.1
+GCRR,Lanzarote Airport,Spain,60524,59130,37360,0.368,2019,0.024,normal,0.1
+GCTS,Tenerife South Airport,Spain,70277,68636,37361,0.456,2022,0.01,normal,0.1
+LEIB,Ibiza Airport,Spain,75378,73356,59880,0.184,2019,0.028,normal,0.1
+LEMG,Malaga Airport,Spain,144920,140721,87463,0.378,2019,0.03,normal,0.1
+LFML,Marseille Provence Airport,France,103256,102011,59699,0.415,2019,0.012,normal,0.1
+LOWW,Vienna International Airport,Austria,285285,281716,127842,0.546,2019,0.013,normal,0.1
+EDDH,Hamburg  Airport,Germany,155415,149221,63075,0.577,2019,0.042,normal,0.2
+EDDK,Cologne Bonn Airport,Germany,147223,140929,90002,0.361,2019,0.045,normal,0.2
+GCXO,Tenerife North Airport,Spain,75385,72597,52015,0.284,2019,0.038,normal,0.2
+LEBB,Bilbao airport,Spain,51591,48984,23386,0.523,2019,0.053,normal,0.2
+LFRS,Nantes Atlantique,France,69036,65518,30446,0.535,2019,0.054,normal,0.2
+LEVC,Valencia Airport,Spain,77699,72464,44048,0.392,2023,0.001,normal,0.3
+LFBD,Bordeaux-Merignac Airport,France,79680,74692,38598,0.483,2019,0.067,normal,0.3
+LFSB,EuroAirport Basel–Mulhouse–Freiburg,France,90481,84560,44300,0.476,2019,0.07,normal,0.3
+LEZL,San Pablo airport,Spain,64110,58721,34715,0.409,2019,0.092,normal,0.4
+LFPB,Paris Le Bourget Airport,France,51926,53493,51902,0.03,2021,0,not distinguishable,-0.1
+EDDP,Leipzig/Halle Airport,Germany,76104,75413,73903,0.02,2019,0.009,not distinguishable,0
+ESSB,Bromma Stockholm Airport,Sweden,24769,51798,22271,0.57,2021,0.112,unclear,-3.2
+LIRA,Ciampino–G. B. Pastine International Airport,Italy,37219,51154,35420,0.308,2021,0.051,unclear,-1.4
+LCPH,Paphos International Airport,Cyprus,14991,19678,13611,0.308,2021,0.101,unclear,-1.2
+EDDS,Stuttgart  Airport,Germany,147273,132609,51284,0.613,2019,0.111,unclear,0.5
+LFMN,Nice Cote d'Azur Airport,France,177469,145645,94252,0.353,2023,0.216,unclear,0.9
+EDDV,Hanover Langenhagen Airport,Germany,83068,64581,31476,0.513,2019,0.286,unclear,1.1

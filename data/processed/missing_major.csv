@@ -1,0 +1,31 @@
+icao,apt_name,state,eea_country,N2019
+EBCI,Charleroi,Belgium,TRUE,54763
+LBSF,Sofia,Bulgaria,TRUE,60266
+EDDT,Berlin - Tegel,Germany,TRUE,191779
+LGTS,Thessaloniki,Greece,TRUE,56361
+LGIR,Heraklion,Greece,TRUE,55188
+LMML,Malta,Malta,TRUE,58181
+LPFR,Faro,Portugal,TRUE,60664
+LTFM,iGA Istanbul Airport,Türkiye,TRUE,326125
+LTFJ,Istanbul Sabiha Gökçen,Türkiye,TRUE,228616
+LTAI,Antalya,Türkiye,TRUE,203062
+LTBA,Istanbul Atatürk,Türkiye,TRUE,132657
+LTAC,Ankara - Esenboğa,Türkiye,TRUE,93433
+LTBJ,Izmir - Adnan Menderes,Türkiye,TRUE,77036
+LLBG,Ben Gurion International,Israel,FALSE,166767
+GMMN,Mohammed V International,Morocco,FALSE,93889
+LYBE,Belgrade - Nikola Tesla,Serbia,FALSE,70978
+UKBB,Kiev - Boryspil,Ukraine,FALSE,111042
+EGLL,London - Heathrow,United Kingdom,FALSE,478081
+EGKK,London - Gatwick,United Kingdom,FALSE,284916
+EGCC,Manchester,United Kingdom,FALSE,202935
+EGSS,London - Stansted,United Kingdom,FALSE,198511
+EGGW,London - Luton,United Kingdom,FALSE,140958
+EGPH,Edinburgh,United Kingdom,FALSE,131457
+EGBB,Birmingham,United Kingdom,FALSE,107768
+EGPF,Glasgow,United Kingdom,FALSE,84345
+EGLC,London - City,United Kingdom,FALSE,84208
+EGNX,East Midlands,United Kingdom,FALSE,67617
+EGGD,Bristol,United Kingdom,FALSE,66393
+EGAA,Belfast - Aldergrove,United Kingdom,FALSE,51470
+EGPD,Aberdeen,United Kingdom,FALSE,51233
