@@ -5,6 +5,17 @@ author: "Student: Maximilian Elixhauser (12101655)"
 date: today
 date-format: "DD.MM.YYYY"
 abstract: |
+  Under the Environmental Noise Directive (END), every major EU airport
+  reports how many people live in its noise zones. The 2022 round should
+  describe 2021, a COVID year with roughly half the normal air traffic, but
+  the reporting tables do not say which traffic year each noise map was
+  computed with. This proposal describes a simple audit model: the movements
+  reported for each map are matched against independent EUROCONTROL traffic
+  for 2019–2023, which gives each airport a traffic level (normal, COVID,
+  unclear) and a noise offset ΔL in dB. A pilot on all 67 auditable airports
+  finds 36 maps at normal and 23 at COVID level, about 2.6 dB apart on
+  average. Exposure figures are therefore only comparable within one level,
+  and a single metadata field, the traffic reference year, would fix this.
 bibliography: refs.bib
 csl: apa.csl
 format:
@@ -15,3 +26,104 @@ echo: false
 message: false
 warning: false
 ---
+
+```{r}
+#| label: setup
+library(dplyr)
+library(readr)
+library(knitr)
+ 
+has <- function(f) file.exists(f)
+audit <- if (has("output/audit_table.csv")) read_csv("output/audit_table.csv", show_col_types = FALSE)
+sens  <- if (has("output/sensitivity.csv")) read_csv("output/sensitivity.csv", show_col_types = FALSE)
+ 
+n_lv <- function(l) sum(audit$level == l)
+f1   <- function(x) sprintf("%.1f", round(x, 1) + 0) # + 0 avoids "-0.0"
+mdl  <- function(l) f1(mean(audit$delta_L[audit$level == l]))
+```
+
+## Background
+
+Aircraft noise affects fewer people than road noise, but it is concentrated: 
+about 2.6 million European live above 55 dB L~den~ around major airports
+[@eea2026noise]. The WHO strongly recommends keeping aircraft noise below 45 dB
+L~den~ and 40 dB L~night~ [@who2018noise]. The number of flights matters in its
+own right: more noise events at the same average level impair vascular function
+more [@schmidt2021aircraft], and multi-airport studies link +10 dB of aircraft
+noise to +3.5 % cardiovascular hospital admissions, with exposure 
+misclassification names as the main limitation [@correia2013residential].
+
+The END [@eu2002end] require noise maps for every airport with more than
+500,000 movements a year, and since 2019 all maps use the common CNOSSOS-EU
+method [@eu2015cnossos]. A common method does not guarantee comparable results,
+however. Redondo Martinez and King [-@redondo2026road] show for roads that END
+figures are hard to compare across rounds and call for the reference year to be
+published. Staab et al. [-@staab2025pixels] find that different input data alone
+create contradictions between administrative units, and name airports as an open
+case. For airports, the key input is the traffic: twice the flights give about
++3 dB, and the 55 dB zone grows with it. The 2022 round should describe 2021,
+a COVID year, but the reporting tables do not say which traffic year each map
+used. **This gap is what the project addresses.**
+
+## Objective
+
+The model audits whether the traffic behind each 2022-round airport noise map is
+comparable. It assigns every airport a **traffic level** (normal, COVID or
+unclear) and a **noise offset ΔL** in dB, so users know which exposure figures
+can be compared with each other.
+
+## Methods and Data
+
+TABLE HERE
+
+...
+
+![Conceptual model: inputs, process and outputs.](figures/concept.png){#fig-concept width=100%}
+
+## Planned Analysis
+
+1. Audit table: ..
+2. Sensitivity: ..
+3. Map of levels ...
+4. Validation: ..
+
+## Expected Results
+
+The pilot already covers all 67 airports with reported movements (@tbl-levels).
+ 
+```{r}
+#| label: tbl-levels
+#| tbl-cap: "Pilot result at ±10 % tolerance."
+#| tbl-pos: "H"
+if (!is.null(audit)) {
+  audit |>
+    mutate(level = factor(level, levels = c("normal", "COVID", "not distinguishable", "unclear"))) |>
+    group_by(Level = level) |>
+    summarise(Airports = n(),
+              `Mean ΔL (dB)` = f1(mean(delta_L)),
+              `ΔL range (dB)` = paste(f1(min(delta_L)), "to", f1(max(delta_L)))) |>
+    kable(format = "latex", booktabs = TRUE, align = "lrrr", escape = FALSE)
+}
+```
+
+
+...
+
+![Traffic level of each 2022-round airport noise map.](figures/map_levels.png){#fig-map width=95%}
+ 
+![ΔL by traffic level. Dashed line: half the 2019 traffic.](figures/dl_levels.png){#fig-dl width=90%}
+
+## Discussion
+
+...
+
+Limitations: ...
+
+## Reflection
+
+...
+
+## References
+ 
+::: {#refs}
+:::
