@@ -85,7 +85,7 @@ ref <- traffic |>
   pivot_wider(names_from = year, values_from = mov_actual, names_prefix = "N") |>
   mutate(covid_drop = 1 - N2021 / N2019)
 
-# 4.+5. Match -> level (function, so the sensitivity run reuses it)
+# 4. +5. Match -> level (function, so the sensitivity run reuses it)
 # ------------------------------------------------------------------------------
 classify <- function(tol, ifr_offset) {
   eea |>
