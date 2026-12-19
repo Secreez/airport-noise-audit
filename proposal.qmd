@@ -34,8 +34,8 @@ library(readr)
 library(knitr)
  
 has <- function(f) file.exists(f)
-audit <- if (has("output/audit_table.csv")) read_csv("output/audit_table.csv", show_col_types = FALSE)
-sens  <- if (has("output/sensitivity.csv")) read_csv("output/sensitivity.csv", show_col_types = FALSE)
+audit <- if (has("data/processed/audit_table.csv")) read_csv("data/processed/audit_table.csv", show_col_types = FALSE)
+sens  <- if (has("data/processed/sensitivity.csv")) read_csv("data/processed/sensitivity.csv", show_col_types = FALSE)
  
 n_lv <- function(l) sum(audit$level == l)
 f1   <- function(x) sprintf("%.1f", round(x, 1) + 0) # + 0 avoids "-0.0"
@@ -45,16 +45,16 @@ mdl  <- function(l) f1(mean(audit$delta_L[audit$level == l]))
 ## Background
 
 Aircraft noise affects fewer people than road noise, but it is concentrated: 
-about 2.6 million European live above 55 dB L~den~ around major airports
+about 2.6 million Europeans live above 55 dB L~den~ around major airports
 [@eea2026noise]. The WHO strongly recommends keeping aircraft noise below 45 dB
 L~den~ and 40 dB L~night~ [@who2018noise]. The number of flights matters in its
 own right: more noise events at the same average level impair vascular function
 more [@schmidt2021aircraft], and multi-airport studies link +10 dB of aircraft
 noise to +3.5 % cardiovascular hospital admissions, with exposure 
-misclassification names as the main limitation [@correia2013residential].
+misclassification named as the main limitation [@correia2013residential].
 
-The END [@eu2002end] require noise maps for every airport with more than
-500,000 movements a year, and since 2019 all maps use the common CNOSSOS-EU
+The END [@eu2002end] requires noise maps for every airport with more than
+50,000 movements a year, and since 2019 all maps use the common CNOSSOS-EU
 method [@eu2015cnossos]. A common method does not guarantee comparable results,
 however. Redondo Martinez and King [-@redondo2026road] show for roads that END
 figures are hard to compare across rounds and call for the reference year to be
@@ -74,18 +74,31 @@ can be compared with each other.
 
 ## Methods and Data
 
-TABLE HERE
-
-...
-
+| Dataset | Use | Source |
+|---|---|---|
+| Movements per noise map, sheet `MAir_Data` | reported traffic | EEA, END 2022 round (ref. year 2021), Nov 2024 version, ID `eea_t_noise-exposure-2022_p_2021_v02_r00`, CC BY 4.0 |
+| Daily IFR arrivals + departures 2019–2023 | actual traffic | EUROCONTROL PRU [@eurocontrol2026traffic] |
+| Airport coordinates | map | OurAirports (public domain) |
+ 
+The model (@fig-concept) sums the daily EUROCONTROL counts to yearly totals,
+joins them to the reported movements by ICAO code and tests each year
+2019–2023 for a match within ±10 %. Years too close to tell apart
+(2019 ≈ 2022/23, 2020 ≈ 2021) are grouped into **levels**: a map matching only
+2020/21 is *COVID*, only 2019/22/23 *normal*, both or none *unclear*. If an
+airport's own COVID drop (1 − N~2021~/N~2019~) is below 20 %, the years cannot
+be separated and it is marked *not distinguishable*. The offset to normal
+traffic is ΔL = 10 · log~10~(N~reported~/N~2019~). Everything runs in R
+(readxl, dplyr, sf, ggplot2); raw data are not redistributed (EUROCONTROL terms).
+ 
 ![Conceptual model: inputs, process and outputs.](figures/concept.png){#fig-concept width=100%}
 
 ## Planned Analysis
 
-1. Audit table: ..
-2. Sensitivity: ..
-3. Map of levels ...
-4. Validation: ..
+1. Audit table: reported vs. actual traffic, level and ΔL for every airport.
+2. Sensitivity: tolerance ±10 / 15 %, and a 0 / 5 / 10 % offset for non-IFR
+   traffic, which END counts but EUROCONTROL does not.
+3. Map of levels across Europe, to see whether levels follow national borders.
+4. Validation: check the stated traffic year in 3–5 national noise map reports.
 
 ## Expected Results
 
@@ -106,8 +119,16 @@ if (!is.null(audit)) {
 }
 ```
 
-
-...
+`r n_lv("normal")` maps match normal traffic and `r n_lv("COVID")` the COVID
+level, with an average ΔL of `r mdl("COVID")` dB relative to 2019. The split 
+is stable: across all six sensitivity runs, COVID stays at
+`r if (!is.null(sens)) paste(range(sens$COVID), collapse = "–")` and normal at
+`r if (!is.null(sens)) paste(range(sens$normal), collapse = "–")` airports.
+Levels largely follow national borders (all 13 Spanish maps normal, all 4
+Norwegian maps COVID) but are mixed within Germany, Italy and Poland
+(@fig-map). Vienna (285,285 reported vs. 281,716 in 2019) and Brussels
+(118,733 vs. 114,144 in 2021) are a typical pair: neighbouring capitals,
+about 3 dB apart before a single person is counted (@fig-dl).
 
 ![Traffic level of each 2022-round airport noise map.](figures/map_levels.png){#fig-map width=95%}
  
@@ -115,13 +136,35 @@ if (!is.null(audit)) {
 
 ## Discussion
 
-...
-
-Limitations: ...
+Exposure figures from the 2022 round should only be **compared within one
+level**: a COVID-level map is on average about 2.6 dB quieter than the same
+airport under normal traffic, so its 55 dB zone, and the people counted in it,
+come out smaller. The EEA and national planners could use the audit table as a 
+filterbefore ranking airports or tracking trends, and ΔL tells how far each map 
+is from normal traffic. Using 2019 traffic may well be a sensible choice for
+long-term planning, but it is undocumented. The fix is one field: INSPIRE
+metadata already require a **lineage** statement [@eu2008inspire], and the END
+reporting template should ask for the traffic reference year in it.
+ 
+Limitations: flight counts are a proxy (fleet mix, runways and time of day
+also shape L~den~); the reported movements are assumed to be those used in the
+noise model; and the 2019 baseline can mislead where airports changed, e.g.
+Berlin (EDDB took over Tegel's traffic in 2020, hence ΔL = +0.8 dB despite a
+COVID match) or Milan Linate (closed for three months in 2019).
 
 ## Reflection
 
-...
+The idea came quickly; the hard part was turning "which year?" into something
+the data can answer. Traffic in 2019 and 2022/23, or in 2020 and 2021, is 
+often within 10 %, so I had to give up on exact years and report levels, and 
+add a rule for airports whose traffic barely dropped. The definition gap between 
+END movements and IFR flights first looked like a problem, but the sensitivity 
+runs showed that neither this offset nor the tolerance changes the main split. 
+A lesson in lineage came from the data itself: I first trusted the header of 
+the newest EUROCONTROL release, which states a period from 2019, but its data 
+start in 2020; I only noticed because I checked it against the older yearly 
+files. In hindsight, the most useful step was running a small pilot early: 
+it turned a vague question into a testable rule long before the final analysis.
 
 ## References
  

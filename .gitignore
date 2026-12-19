@@ -23,6 +23,5 @@ Thumbs.db
 data/processed/release_diffs.csv
 
 # Rendered proposal (commit after grading, if you like)
-proposal.pdf
 *.tex
 *.log
